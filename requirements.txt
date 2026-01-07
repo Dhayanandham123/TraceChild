@@ -1,0 +1,10 @@
+Flask
+Flask_SQLAlchemy
+opencv-python
+face_recognition
+diffusers
+transformers
+accelerate
+torch
+controlnet_aux
+Pillow

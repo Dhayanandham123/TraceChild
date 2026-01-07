@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Live Webcam Face Match</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/webcam.js') }}"></script>
+</head>
+<body>
+  <div class="container">
+    <h2>Live Face Match with Aged Image</h2>
+
+    <div class="video-container">
+      <video id="webcam" autoplay playsinline width="640" height="480"></video>
+      <canvas id="overlay" width="640" height="480"></canvas>
+    </div>
+
+    <div class="match-box" id="matchResult">
+      Confidence: <span id="confidence">--%</span>
+    </div>
+
+    <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+  </div>
+</body>
+</html>

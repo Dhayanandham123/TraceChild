@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Matching Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Matching Result</h2>
+
+    <div class="image-row">
+      <div class="image-box">
+        <h4>Original Child Image</h4>
+        <img src="{{ url_for('static', filename=original_path) }}" alt="Original Image" width="250">
+      </div>
+
+      <div class="image-box">
+        <h4>AI-Generated Aged Image</h4>
+        <img src="{{ url_for('static', filename=aged_path) }}" alt="Aged Image" width="250">
+      </div>
+    </div>
+
+    <div class="match-result">
+      <h3>Match Confidence: <span style="color:green;">{{ confidence }}%</span></h3>
+
+      {% if confidence >= 80 %}
+        <p style="color:green;">The system detected a strong match. Likely to be the same person.</p>
+      {% elif confidence >= 50 %}
+        <p style="color:orange;"> Moderate confidence. May need manual review.</p>
+      {% else %}
+        <p style="color:red;"> Low confidence. Likely not the same person.</p>
+      {% endif %}
+    </div>
+
+    <a href="{{ url_for('webcam') }}" class="btn">Try Live Webcam Match Again</a><br><br>
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+  </div>
+</body>
+</html>

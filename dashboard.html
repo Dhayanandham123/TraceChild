@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Missing Child System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome, {{ session['user'] }}</h2>
+
+    <p>Select an action:</p>
+
+    <ul>
+      <li><a href="{{ url_for('upload') }}">Upload Child Photo & Details</a></li>
+      <li><a href="{{ url_for('webcam') }}">Start Webcam Matching</a></li>
+      <li><a href="{{ url_for('logout') }}">Logout</a></li>
+    </ul>
+  </div>
+</body>
+</html>
